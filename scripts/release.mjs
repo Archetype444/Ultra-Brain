@@ -1,0 +1,10 @@
+import { readFile, readdir } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+const repo = 'Archetype444/Ultra-Brain';
+if (process.env.GITHUB_REPOSITORY !== repo || !/^[a-f0-9]{40}$/.test(process.env.GITHUB_SHA || '')) throw new Error('Release must run in the intended GitHub repository.');
+const { version } = JSON.parse(await readFile('manifest.json', 'utf8'));
+if (!/^(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})$/.test(version)) throw new Error('Invalid release version.');
+const tag = 'v' + version;
+if (process.env.GITHUB_REF_TYPE === 'tag' && process.env.GITHUB_REF_NAME !== tag) throw new Error('Tag and manifest version do not match.');
+const assets = (await readdir('dist/release')).sort().map(n => 'dist/release/' + n);
+execFileSync('gh', ['release', 'create', tag, '--repo', repo, '--target', process.env.GITHUB_SHA, '--title', `Ultra-Brain ${version}`, '--notes-file', 'CHANGELOG.md', ...assets], { stdio: 'inherit' });

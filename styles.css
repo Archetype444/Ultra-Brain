@@ -1,0 +1,17 @@
+.ub-review .modal-content, .ub-browser .modal-content { display: flex; flex-direction: column; gap: 1rem; }
+.ub-review { width: min(680px, 92vw); }
+.ub-face, .ub-answer { white-space: pre-wrap; overflow-wrap: anywhere; padding: 1rem; border: 1px solid var(--background-modifier-border); border-radius: var(--radius-m); font-size: var(--font-ui-large); }
+.ub-answer { border-color: var(--text-accent); }
+.ub-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+.ub-actions button { flex: 1; }
+.ub-meta { color: var(--text-muted); font-size: var(--font-ui-small); }
+.ub-cloze { color: var(--text-accent); font-weight: 600; }
+.ub-list { overflow-y: auto; max-height: 65vh; }
+.ub-row { padding: .75rem 0; border-bottom: 1px solid var(--background-modifier-border); display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+.ub-question { text-align: left; max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ub-search { width: 100%; }
+.ub-deck { display: block; margin: .5rem 0; }
+.ub-inline-hidden { filter: blur(6px); }
+.ub-inline-controls { display: inline-flex; gap: .25rem; margin-inline-start: .75rem; font-size: var(--font-ui-small); }
+.ub-inline-controls button { padding: 0 .4rem; font-size: var(--font-ui-small); }
+.ub-import .modal-content label { display: block; margin: .75rem 0; }

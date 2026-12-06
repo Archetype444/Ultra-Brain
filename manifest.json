@@ -1,0 +1,10 @@
+{
+  "id": "ultra-brain",
+  "name": "Ultra-Brain",
+  "version": "0.1.0",
+  "minAppVersion": "1.8.10",
+  "description": "Offline flashcards with private scheduling and user-controlled ZIP updates.",
+  "author": "Archetype444",
+  "authorUrl": "https://github.com/Archetype444",
+  "isDesktopOnly": false
+}

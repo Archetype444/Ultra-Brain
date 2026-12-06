@@ -1,0 +1,8 @@
+node_modules/
+dist/
+coverage/
+*.log
+*.zip
+main.js
+data.json
+.DS_Store

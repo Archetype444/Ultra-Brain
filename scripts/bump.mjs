@@ -1,0 +1,13 @@
+import { readFile, writeFile } from 'node:fs/promises';
+const next = process.argv[2];
+const valid = s => /^(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})$/.test(s || '');
+if (!valid(next)) throw new Error('Usage: node scripts/bump.mjs MAJOR.MINOR.PATCH');
+const pkg = JSON.parse(await readFile('package.json', 'utf8'));
+const cmp = (a, b) => { const aa = a.split('.').map(Number), bb = b.split('.').map(Number); for (let i = 0; i < 3; i++) if (aa[i] !== bb[i]) return aa[i] - bb[i]; return 0; };
+if (cmp(next, pkg.version) <= 0) throw new Error('Version must increase.');
+const manifest = JSON.parse(await readFile('manifest.json', 'utf8'));
+const versions = JSON.parse(await readFile('versions.json', 'utf8'));
+const lock = JSON.parse(await readFile('package-lock.json', 'utf8'));
+pkg.version = next; manifest.version = next; lock.version = next; lock.packages[''].version = next; versions[next] = manifest.minAppVersion;
+for (const [file, value] of [['package.json', pkg], ['manifest.json', manifest], ['package-lock.json', lock], ['versions.json', versions]]) await writeFile(file, JSON.stringify(value, null, 2) + '\n');
+console.log(`Version set to ${next}. Update CHANGELOG.md and run all checks before publishing.`);
